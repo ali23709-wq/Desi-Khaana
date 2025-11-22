@@ -8,27 +8,29 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <!-- Same Navbar -->
+    <!-- Navbar yahan daal do (index.html se copy kar lo) -->
 
     <div class="container my-5 pt-5">
-        <h2>Your Cart 🛒</h2>
-        <div id="cart-items"></div>
-        <h3 id="total-amount" class="text-danger mt-4">Total: Rs. 0</h3>
+        <h2 class="text-danger fw-bold">Your Cart</h2>
+        <div id="cart-items" class="border p-4 rounded bg-white"></div>
+        <h3 id="total-amount" class="text-danger mt-4 fw-bold">Total: Rs. 0</h3>
 
-        <div class="card mt-4">
+        <div class="card mt-4 shadow">
             <div class="card-body">
-                <h4>Delivery Details</h4>
+                <h4 class="text-danger">Delivery Details</h4>
                 <form id="orderForm">
                     <div class="mb-3">
-                        <input type="text" class="form-control" placeholder="Full Name" required>
+                        <input type="text" class="form-control form-control-lg" placeholder="Full Name" required>
                     </div>
                     <div class="mb-3">
-                        <input type="tel" class="form-control" placeholder="Phone" required>
+                        <input type="tel" class="form-control form-control-lg" placeholder="Phone Number" required>
                     </div>
                     <div class="mb-3">
-                        <textarea class="form-control" rows="3" placeholder="Complete Address" required></textarea>
+                        <textarea class="form-control" rows="4" placeholder="Complete Address" required></textarea>
                     </div>
-                    <button type="submit" class="btn btn-danger btn-lg w-100">Place Order Now</button>
+                    <button type="submit" class="btn btn-danger btn-lg w-100 fw-bold">
+                        Place Order Now
+                    </button>
                 </form>
             </div>
         </div>
@@ -41,7 +43,7 @@
         let total = 0;
 
         if(cart.length === 0) {
-            cartDiv.innerHTML = "<p>Your cart is empty 😔</p>";
+            cartDiv.innerHTML = "<p class='text-center fs-3'>Your cart is empty 😔</p>";
         } else {
             cart.forEach((item, index) => {
                 total += item.price;
@@ -50,9 +52,9 @@
                         <div>
                             <h5>${item.name}</h5>
                         </div>
-                        <div>
-                            <strong>Rs. ${item.price}</strong>
-                            <button class="btn btn-sm btn-outline-danger ms-3" onclick="removeFromCart(${index})">Remove</button>
+                        <div class="text-end">
+                            <strong class="text-danger fs-5">Rs. ${item.price}</strong><br>
+                            <button class="btn btn-sm btn-outline-danger mt-2" onclick="removeFromCart(${index})">Remove</button>
                         </div>
                     </div>`;
             });
@@ -65,9 +67,10 @@
             location.reload();
         }
 
+        // Order success message + cart clear
         document.getElementById('orderForm').addEventListener('submit', function(e) {
             e.preventDefault();
-            alert(`Order Placed Successfully! Total: Rs. ${total}\nWe will deliver in 30-45 mins 🚀`);
+            alert(`🎉 Order Placed Successfully!\nTotal: Rs. ${total}\nDelivery in 30-45 mins 🚀`);
             localStorage.removeItem('cart');
             window.location.href = 'index.html';
         });
